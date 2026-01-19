@@ -1,0 +1,156 @@
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        /* Form container */
+        .search-box {
+            width: 500px;
+            margin: 50px auto 30px auto;
+            padding: 25px 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .search-box table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .search-box th, .search-box td {
+            padding: 10px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .search-box input[type="number"],
+        .search-box input[type="date"] {
+            width: 90%;
+            padding: 8px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box input[type="number"]:focus,
+        .search-box input[type="date"]:focus {
+            border-color: #1e4f80;
+            box-shadow: 0 0 5px rgba(30,79,128,0.3);
+        }
+
+        .search-box input[type="submit"] {
+            padding: 10px 25px;
+            background: #1e4f80;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-box input[type="submit"]:hover {
+            background: #163a63;
+        }
+
+        .message {
+            text-align: center;
+            font-weight: bold;
+            color: #d9534f;
+            margin: 15px 0;
+        }
+
+        /* Table styling */
+        .result-table {
+            width: 90%;
+            margin: 20px auto 50px auto;
+            border-collapse: collapse;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .result-table th, .result-table td {
+            padding: 12px 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .result-table th {
+            background: #1e4f80;
+            color: white;
+            font-size: 16px;
+        }
+
+        .result-table tr:nth-child(even) {
+            background: #f4f6f8;
+        }
+
+        .result-table tr:hover {
+            background: #d1e0f0;
+        }
+
+    </style>
+</head>
+<body>
+
+{% include 'admin12.html' %}
+
+<div class="search-box">
+    <form action="{% url 'sow' %}" method="post">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <th>Enter Operator ID</th>
+                <td><input type="number" name="oid"></td>
+            </tr>
+            <tr>
+                <th>Select Date</th>
+                <td><input type="date" name="d"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Search">
+                </td>
+            </tr>
+        </table>
+    </form>
+    <div class="message">{{msg1}}</div>
+</div>
+
+{% if item%}
+<table class="result-table">
+    <tr>
+        <th>TransactionID</th>
+        <th>Cusid</th>
+        <th>MID</th>
+        <th>OperatorID</th>
+        <th>Quantity</th>
+        <th>BillAmount</th>
+        <th>Date</th>
+    </tr>
+    {% for item in msg %}
+    <tr>
+        <td>{{ item.TransactionID }}</td>
+        <td>{{ item.Cusid }}</td>
+        <td>{{ item.MID }}</td>
+        <td>{{ item.OperatorID }}</td>
+        <td>{{ item.Quantity }}</td>
+        <td>{{ item.BillAmount }}</td>
+        <td>{{ item.Date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+{% include 'footer.html' %}
+</body>
+</html>

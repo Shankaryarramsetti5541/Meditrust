@@ -1,0 +1,96 @@
+{% load static %}
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+        }
+
+        table.medicine-form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        table.medicine-form td {
+            padding: 10px;
+        }
+
+        table.medicine-form input[type="text"],
+        table.medicine-form input[type="number"],
+        table.medicine-form input[type="date"],
+        table.medicine-form input[type="file"] {
+            width: 200px;
+            padding: 6px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        table.medicine-form input[type="submit"] {
+            padding: 8px 20px;
+            background: #2185d0;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        table.medicine-form input[type="submit"]:hover {
+            background: #1678c2;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'main.html' %}
+
+<form action="{% url 'am' %}" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <table align="center" class="medicine-form">
+        <tr><td>{{msg}}</td></tr>
+
+        <tr>
+            <td>Medicine name</td>
+            <td><input type="text" name="mn"></td>
+        </tr>
+
+        <tr>
+            <td>Exp date</td>
+            <td><input type="date" name="ed"></td>
+        </tr>
+
+        <tr>
+            <td>Product Cost</td>
+            <td><input type="number" name="pc"></td>
+        </tr>
+
+        <tr>
+            <td>Selling Cost</td>
+            <td><input type="number" name="sc"></td>
+        </tr>
+
+        <tr>
+            <td>Availability</td>
+            <td><input type="number" name="avy"></td>
+        </tr>
+
+        <tr>
+            <td>Picture</td>
+            <td><input type="file" name="img"></td>
+        </tr>
+
+        <tr>
+            <td colspan="2" align="center">
+                <input type="submit" value="Add">
+            </td>
+        </tr>
+    </table>
+</form>
+
+{% include 'footer.html' %}
+</body>
+</html>

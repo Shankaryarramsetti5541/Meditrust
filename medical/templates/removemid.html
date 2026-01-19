@@ -1,0 +1,104 @@
+<html lang="en">
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        /* Form container */
+        .remove-form {
+            width: 400px;
+            margin: 50px auto;
+            padding: 25px 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .remove-form table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .remove-form caption {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #1e4f80;
+        }
+
+        .remove-form td {
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        .remove-form input[type="number"] {
+            width: 90%;
+            padding: 8px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .remove-form input[type="number"]:focus {
+            border-color: #1e4f80;
+            box-shadow: 0 0 5px rgba(30,79,128,0.3);
+        }
+
+        .remove-form input[type="submit"] {
+            padding: 10px 25px;
+            background: #d9534f;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .remove-form input[type="submit"]:hover {
+            background: #c9302c;
+        }
+
+        .message {
+            text-align: center;
+            font-weight: bold;
+            color: #d9534f;
+            margin-bottom: 15px;
+        }
+
+        td[colspan="2"] {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'main.html'%}
+
+<div class="remove-form">
+    <form action="{% url 'rm' %}" method="POST">
+        {% csrf_token %}
+        <div class="message">{{m}}</div>
+        <table>
+            <tr>
+                <td>Enter Medicine ID</td>
+                <td><input type="number" name="smi"></td>
+            </tr>
+            <tr>
+                <td colspan="2"><input type="submit" value="Remove"></td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+{% include 'footer.html'%}
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<html lang="en">
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            width: 40%;
+            background: #ffffff;
+            margin: 40px auto;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+        }
+
+        table {
+            width: 100%;
+        }
+
+        caption {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2b6cb0;
+            margin-bottom: 15px;
+        }
+
+        td {
+            padding: 10px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"] {
+            width: 95%;
+            padding: 8px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input[type="radio"] {
+            margin-left: 10px;
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            background: #2b6cb0;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #1e4f80;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'admin12.html' %}
+
+<div class="form-container">
+<form action="{% url 'ao' %}" method="POST">
+  {% csrf_token %}
+    <table>
+      <caption>{{msg}}</caption>
+
+      <tr>
+        <td>Operator Id</td>
+        <td><input type="text" name="oid"></td>
+      </tr>
+
+      <tr>
+        <td>Operator Name</td>
+        <td><input type="text" name="on"></td>
+      </tr>
+
+      <tr>
+        <td>Operator Username</td>
+        <td><input type="text" name="ou"></td>
+      </tr>
+
+      <tr>
+        <td>Password</td>
+        <td><input type="password" name="p"></td>
+      </tr>
+
+      <tr>
+        <td>Gender</td>
+        <td>
+          <input type="radio" name="g" value="Male"> Male
+          <input type="radio" name="g" value="Female"> Female
+        </td>
+      </tr>
+
+      <tr>
+        <td>Phone Number</td>
+        <td><input type="number" name="ph"></td>
+      </tr>
+
+      <tr>
+        <td colspan="2" align="center">
+          <input type="submit" value="Add Operator">
+        </td>
+      </tr>
+
+    </table>
+</form>
+</div>
+
+</body>
+</html>

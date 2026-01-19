@@ -1,0 +1,117 @@
+<html lang="en">
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        /* Form container (card look) */
+        .login-box {
+            width: 35%;
+            margin: 60px auto;
+            padding: 35px 40px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        caption {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #1e4f80;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td {
+            padding: 12px 5px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 95%;
+            padding: 8px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #1e4f80;
+            box-shadow: 0 0 6px rgba(30, 79, 128, 0.3);
+        }
+
+        /* Submit button */
+        input[type="submit"] {
+            padding: 10px 20px;
+            background: #1e4f80;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #163a63;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<div class="login-box">
+<form method="POST">
+    {% csrf_token %}
+    <table>
+        <caption>Admin Username & Password</caption>
+
+        <tr><td colspan="2" align="center"><b style="color:red;">{{msg}}</b></td></tr>
+
+        <tr>
+            <td>Username</td>
+            <td><input type="text" name="un"></td>
+        </tr>
+
+        <tr>
+            <td>Password</td>
+            <td><input type="password" name="p"></td>
+        </tr>
+
+        <tr>
+            <td colspan="2" align="center">
+                <input type="submit" value="Login">
+            </td>
+        </tr>
+    </table>
+</form>
+</div>
+
+<footer>
+{% include 'footer.html' %}
+</footer>
+
+</body>
+</html>

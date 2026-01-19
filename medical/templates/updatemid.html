@@ -1,0 +1,85 @@
+<html lang="en">
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        /* Form container */
+        .update-form {
+            width: 400px;
+            margin: 80px auto 50px auto;
+            padding: 30px 25px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .update-form label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: bold;
+            color: #1e4f80;
+        }
+
+        .update-form input[type="number"] {
+            width: 90%;
+            padding: 8px 10px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .update-form input[type="number"]:focus {
+            border-color: #1e4f80;
+            box-shadow: 0 0 5px rgba(30,79,128,0.3);
+        }
+
+        .update-form input[type="submit"] {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: #1e4f80;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .update-form input[type="submit"]:hover {
+            background: #163a63;
+        }
+
+        footer {
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'main.html' %}
+
+<div class="update-form">
+    <form action="{% url 'un' %}" method="POST">
+        {% csrf_token %}
+        <label>Enter the Medicine ID :</label>
+        <input type="number" name="mid" value="{{data}}">
+
+        <label>Enter the Quantity :</label>
+        <input type="number" name="q">
+
+        <input type="submit" value="Search">
+    </form>
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

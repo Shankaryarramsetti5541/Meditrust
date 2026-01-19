@@ -1,0 +1,178 @@
+{% load static %}
+<html>
+<head>
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        /* Billing form container */
+        .billing-box {
+            width: 40%;
+            margin: 40px auto;
+            padding: 25px 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .billing-box table {
+            width: 100%;
+        }
+
+        .billing-box td {
+            padding: 12px 8px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        input[type="number"] {
+            width: 95%;
+            padding: 7px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #1e4f80;
+            box-shadow: 0 0 5px rgba(30,79,128,0.3);
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            background: #1e4f80;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #163a63;
+        }
+
+        /* Transaction details table */
+        .trans-table {
+            margin: 40px auto;
+            width: 80%;
+            border-collapse: collapse;
+            font-size: 16px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .trans-table th {
+            background: #1e4f80;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .trans-table td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .trans-table tr:hover {
+            background: #f5f8fd;
+        }
+
+        caption {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #1e4f80;
+        }
+
+        .total-row th {
+            background: #f0f4fa;
+            font-size: 18px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+{% include 'main.html' %}
+
+<div class="billing-box">
+<form action="{% url 'bm' %}" method="POST">
+    {% csrf_token %}
+    <table>
+        <caption>{{msg}}</caption>
+        <tr>
+            <td>Enter the Medicine ID</td>
+            <td><input type="number" name="mid" value="{{data.MedicineID}}"></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center"><input type="submit" value="Search" name="btn"></td>
+        </tr>
+        <tr>
+            <td>price Per Unit            </td>
+            <td><input type="number" value={{data.SeellingCost}} name="cost"></td>
+        </tr>
+        <tr>
+            <td>Enter the Quantity</td>
+            <td><input type="number" name="q"></td>
+        </tr>
+        <tr>
+            <td>Enter the Customer ID</td>
+            <td><input type="number" name="cus"></td>
+        </tr>
+        <tr>
+            <td  align="center"><input type="submit" value="Genarete Bill" name="btn"></td>
+            <td  align="center"><input type="submit" value="Add Medicine" name="btn"></td>
+            <td></td>
+        </tr>
+    </table>
+</form>
+</div>
+
+<!-- Transaction Table -->
+<table class="trans-table" cellspacing="0">
+    <caption>{{msg1}}</caption>
+
+    <tr>
+        <th>Transaction ID</th>
+        <th>Date</th>
+        <th>Customer ID</th>
+        <th>Medicine ID</th>
+        <th>Operator</th>
+        <th>Quantity</th>
+        <th>Bill Amount</th>
+    </tr>
+
+    <tr>
+        <td>{{msg.TransactionID}}</td>
+        <td>{{msg.Date}}</td>
+        <td>{{msg.Cusid}}</td>
+        <td>{{msg.MID}}</td>
+        <td>{{msg.OperatorID}}</td>
+        <td>{{msg.Quantity}}</td>
+        <td>{{msg.BillAmount}}</td>
+    </tr>
+
+    <tr class="total-row">
+        <th colspan="6" align="left">TOTAL BILL</th>
+        <th align="right">{{msg.Total}}</th>
+    </tr>
+</table>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

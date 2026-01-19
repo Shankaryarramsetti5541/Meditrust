@@ -1,0 +1,149 @@
+<html lang="en">
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        /* Form container */
+        .date-form {
+            width: 400px;
+            margin: 50px auto 30px auto;
+            padding: 25px 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .date-form table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .date-form td {
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        .date-form input[type="date"] {
+            width: 90%;
+            padding: 8px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .date-form input[type="date"]:focus {
+            border-color: #1e4f80;
+            box-shadow: 0 0 5px rgba(30,79,128,0.3);
+        }
+
+        .date-form input[type="submit"] {
+            padding: 10px 25px;
+            background: #1e4f80;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .date-form input[type="submit"]:hover {
+            background: #163a63;
+        }
+
+        td[colspan="2"] {
+            text-align: center;
+        }
+
+        /* Table styling */
+        .result-table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .result-table caption {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e4f80;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .result-table th, .result-table td {
+            padding: 12px 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .result-table th {
+            background: #1e4f80;
+            color: white;
+        }
+
+        .result-table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+    </style>
+</head>
+<body>
+
+{% include 'admin12.html'%}
+
+<div class="date-form">
+    <form action="{% url 'sd' %}" method="post">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <td>Select Date</td>
+                <td><input type="date" name="sd"></td>
+            </tr>
+            <tr>
+                <td colspan="2"><input type="submit" name="submit" value="Search"></td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+{% if msg %}
+<table class="result-table">
+    <caption>{{msg1}}</caption>
+    <tr>
+        <th>Transaction ID</th>
+        <th>Date</th>
+        <th>Customer ID</th>
+        <th>Medicine ID</th>
+        <th>Operator</th>
+        <th>Quantity</th>
+        <th>Bill Amount</th>
+    </tr>
+    {% for m in msg %}
+    <tr>
+        <td>{{m.TransactionID}}</td>
+        <td>{{m.Date}}</td>
+        <td>{{m.Cusid}}</td>
+        <td>{{m.MID}}</td>
+        <td>{{m.OperatorID}}</td>
+        <td>{{m.Quantity}}</td>
+        <td>{{m.BillAmount}}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% include 'footer.html'%}
+
+</body>
+</html>

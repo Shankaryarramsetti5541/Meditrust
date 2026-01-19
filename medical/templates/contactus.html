@@ -1,0 +1,93 @@
+{% load static %}
+<html>
+<head>
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #eef2f7;
+            font-family: Arial, sans-serif;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 28px;
+            color: #1e4f80;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px #d0d0d0;
+        }
+
+        .contact-container {
+            width: 50%;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .contact-container img {
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .contact-container a {
+            color: #1e4f80;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .contact-container a:hover {
+            color: #163a63;
+            text-decoration: underline;
+        }
+
+        .label-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .spacer {
+            margin: 15px 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<h3><b>CONTACT US</b></h3>
+
+<div class="contact-container">
+
+    <img src="{% static 'contactus.png' %}" height="40%" width="70%"><br>
+
+    <div class="spacer">
+        <span class="label-text">Call on: </span>
+        <a href="tel:+919866265541">Call Us Now</a>
+    </div>
+
+    <div class="spacer">
+        <span class="label-text">Mail ID: </span>
+        <a href="mailto:shankaryarramsetti@gmail.com">Mail Us</a>
+    </div>
+
+    <div class="spacer">
+        <span class="label-text">Message on WhatsApp: </span>
+        <a href="https://wa.me/+919866265541" target="_blank">WhatsApp</a>
+    </div>
+
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

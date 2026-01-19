@@ -1,0 +1,155 @@
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        /* Form container */
+        .search-form {
+            width: 500px;
+            margin: 50px auto;
+            padding: 25px 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .search-form table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .search-form caption {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #1e4f80;
+            text-align: center;
+        }
+
+        .search-form td {
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        .search-form input[type="number"] {
+            width: 90%;
+            padding: 8px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-form input[type="number"]:focus {
+            border-color: #1e4f80;
+            box-shadow: 0 0 5px rgba(30,79,128,0.3);
+        }
+
+        .search-form input[type="submit"] {
+            padding: 10px 25px;
+            background: #1e4f80;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-form input[type="submit"]:hover {
+            background: #163a63;
+        }
+
+        /* Table styling */
+        .result-table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .result-table caption {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e4f80;
+            margin-bottom: 10px;
+        }
+
+        .result-table th, .result-table td {
+            padding: 12px 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .result-table th {
+            background: #1e4f80;
+            color: white;
+        }
+
+        .result-table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .result-table img {
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+{% include 'main.html'%}
+
+<div class="search-form">
+    <form action="{% url 'sm' %}" method="POST">
+        {% csrf_token %}
+        <table>
+            <caption>Searching Medicine</caption>
+            <tr>
+                <td>Enter Medicine ID</td>
+                <td><input type="number" name="smi"></td>
+            </tr>
+            <tr>
+                <td colspan="2"><input type="submit" value="Search"></td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+{% if m %}
+<table class="result-table">
+    <caption>{{msg}}</caption>
+    <tr>
+        <th>Medicine ID</th>
+        <th>Medicine Name</th>
+        <th>EXP DATE</th>
+        <th>Product Cost</th>
+        <th>Selling Price</th>
+        <th>Availability</th>
+        <th>Image</th>
+    </tr>
+    <tr>
+        <td>{{m.MedicineID}}</td>
+        <td>{{m.MedicineName}}</td>
+        <td>{{m.EXPDate}}</td>
+        <td>{{m.ProductCost}}</td>
+        <td>{{m.SeellingCost}}</td>
+        <td>{{m.Availability}}</td>
+        <td><img src="{{m.Image.url}}" width="50" height="50"></td>
+    </tr>
+</table>
+{% endif %}
+
+{% include 'footer.html'%}
+
+</body>
+</html>

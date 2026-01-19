@@ -1,0 +1,107 @@
+<html lang="en">
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        /* Form container */
+        .delete-box {
+            width: 40%;
+            margin: 60px auto;
+            padding: 30px 35px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        caption {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1e4f80;
+            margin-bottom: 15px;
+        }
+
+        td {
+            padding: 12px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 8px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #1e4f80;
+            box-shadow: 0 0 5px rgba(30,79,128,0.3);
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            background: #d9534f; /* red delete button */
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #c9302c;
+        }
+
+        .message {
+            font-weight: bold;
+            color: #d9534f;
+            margin-bottom: 15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+{% include 'admin12.html' %}
+
+<div class="delete-box">
+    <form action="{% url 'do' %}" method="POST">
+        {% csrf_token %}
+        <table>
+            <caption>Delete Operator</caption>
+            <tr>
+                <td colspan="2" class="message">{{msg}}</td>
+            </tr>
+            <tr>
+                <td>Enter Operator ID</td>
+                <td><input type="text" name="oid"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="DELETE">
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<html lang="en">
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+
+        .reg-form {
+            width: 500px;
+            margin: 50px auto;
+            padding: 30px 35px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .reg-form table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .reg-form td, .reg-form th {
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        .reg-form input[type="text"],
+        .reg-form input[type="number"],
+        .reg-form input[type="email"],
+        .reg-form input[type="date"],
+        .reg-form select {
+            width: 95%;
+            padding: 8px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .reg-form input[type="text"]:focus,
+        .reg-form input[type="number"]:focus,
+        .reg-form input[type="email"]:focus,
+        .reg-form input[type="date"]:focus,
+        .reg-form select:focus {
+            border-color: #1e4f80;
+            box-shadow: 0 0 5px rgba(30,79,128,0.3);
+        }
+
+
+        .reg-form input[type="radio"] {
+            margin-left: 5px;
+            margin-right: 3px;
+            cursor: pointer;
+        }
+
+
+        .reg-form input[type="submit"] {
+            padding: 10px 30px;
+            background: #1e4f80;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .reg-form input[type="submit"]:hover {
+            background: #163a63;
+        }
+
+
+        .reg-form .message {
+            text-align: center;
+            font-weight: bold;
+            color: #d9534f;
+            margin-bottom: 15px;
+        }
+
+
+        .reg-form td[colspan="2"] {
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<div class="reg-form">
+    <form action="{% url 'reg' %}" method="POST">
+        {% csrf_token %}
+        <div class="message">{{msg}}</div>
+        <table>
+            <caption align="Center"><h1>Customer Registration Form</h1></caption>
+            <tr>
+                <td>Customer ID</td>
+                <td><input type="text" name="cid"></td>
+            </tr>
+            <tr>
+                <td>Customer Name</td>
+                <td><input type="text" name="cn"></td>
+            </tr>
+            <tr>
+                <td>Gender</td>
+                <td>
+                    <input type="radio" name="g" value="Male"> Male
+                    <input type="radio" name="g" value="Female"> Female
+                </td>
+            </tr>
+            <tr>
+                <td>Date Of Birth</td>
+                <td><input type="date" name="dob"></td>
+            </tr>
+            <tr>
+                <td>Phone Number</td>
+                <td><input type="number" name="pn" minlength="10" required></td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><input type="email" name="email" required></td>
+            </tr>
+            <tr>
+                <td>State</td>
+                <td>
+                    <select name="state">
+                        <option value="">Select One</option>
+                        <option value="Andhrapradesh">Andhrapradesh</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Tamilnadu">Tamilnadu</option>
+                        <option value="Odisa">Odisa</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>City</td>
+                <td><input type="text" name="city"></td>
+            </tr>
+            <tr>
+                <td colspan="2"><input type="submit" value="Register"></td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

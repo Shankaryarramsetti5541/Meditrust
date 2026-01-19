@@ -1,0 +1,106 @@
+{% load static %}
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        /* Header table */
+        .header-table {
+            width: 100%;
+            background: #ffffff;
+            padding: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-table th, .header-table td {
+            vertical-align: middle;
+            padding: 10px;
+        }
+
+        .header-title {
+            font-size: 32px;
+            color: #1e4f80;
+            letter-spacing: 1px;
+        }
+
+        .contact-info {
+            text-align: right;
+            font-size: 15px;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #1e4f80;
+            margin: 0;
+        }
+
+        /* Navigation bar */
+        .nav-bar {
+            background: #1e4f80;
+            padding: 12px 0;
+            text-align: center;
+        }
+
+        .nav-bar a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-bar a:hover {
+            color: #ffd700;  /* gold hover */
+        }
+
+        h3 {
+            margin: 0;
+            padding: 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<table class="header-table" align="center">
+    <tr>
+        <th>
+            <img src="{% static 'medicallogo.png' %}" height="70" width="70">
+        </th>
+
+        <th>
+            <h1 class="header-title">MEDITRUST++</h1>
+        </th>
+
+        <td class="contact-info">
+            <b>PH:</b> 9866265541<br>
+            <b>Email:</b> shankaryarramsetti5541@gmail.com
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<!-- Navigation -->
+<div class="nav-bar">
+    <a href="{% url 'oper' %}">HOME</a>
+    <a href="{% url 'ma' %}">Add</a>
+    <a href="{% url 'rm' %}">Remove</a>
+    <a href="{% url 'sm' %}">Search</a>
+    <a href="{% url 'bm' %}">Billing</a>
+    <a href="{% url 'chk' %}">Check Amt</a>
+    <a href="{% url 'h' %}">Logout</a>
+</div>
+
+<hr>
+
+</body>
+</html>

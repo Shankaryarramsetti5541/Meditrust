@@ -1,0 +1,83 @@
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        /* Container for the form */
+        .search-box {
+            width: 400px;
+            margin: 100px auto;
+            padding: 30px 35px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 16px;
+            color: #1e4f80;
+        }
+
+        input[type="number"] {
+            width: 70%;
+            padding: 8px;
+            margin: 10px 0 20px 0;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #1e4f80;
+            box-shadow: 0 0 5px rgba(30,79,128,0.3);
+        }
+
+        input[type="submit"] {
+            padding: 10px 25px;
+            background: #1e4f80;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #163a63;
+        }
+
+        .message {
+            font-weight: bold;
+            color: #d9534f;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+
+{% include 'main.html' %}
+
+<div class="search-box">
+    <form action="{% url 'ma' %}" method="POST">
+        {% csrf_token %}
+        <span class="message">{{msg}}</span>
+        <label for="mid">Enter the Medicine ID:</label><br>
+        <input type="number" name="mid" id="mid"><br>
+        <input type="submit" value="Search">
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<html lang="en">
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            text-align: center;
+        }
+
+        h3 {
+            margin-top: 40px;
+            font-size: 24px;
+            color: #1e4f80;
+        }
+
+        h3 a {
+            display: block;
+            text-decoration: none;
+            color: #ffffff;
+            background-color: #1e4f80;
+            padding: 15px 30px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        h3 a:hover {
+            background-color: #163a63;
+            color: #ffd700;
+        }
+
+        /* Optional: Footer spacing */
+        footer {
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'admin12.html' %}
+
+<h3>
+    <a href="{% url 'sd' %}">Datewise</a>
+    <a href="{% url 'sdw' %}">Between Dates</a>
+    <a href="{% url 'sow' %}">Operator Wise</a>
+
+</h3>
+
+{% include 'footer.html' %}
+
+</body>
+</html>
